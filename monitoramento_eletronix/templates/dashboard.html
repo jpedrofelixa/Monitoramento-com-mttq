@@ -1,0 +1,55 @@
+<html>
+<head>
+    <title>Dashboard Geral</title>
+    <script>
+        setTimeout(function() {
+            window.location.reload();
+        }, 10000);
+    </script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+
+    <h1>Dashboard Geral — Estufa + Hardware</h1>
+
+    <!-- ====================== ESTUFA ====================== -->
+    <h2>Gráfico — Estufa</h2>
+    {{ grafico_estufa|safe }}
+
+    <h3>Estatísticas da Estufa</h3>
+    <ul>
+        <li>Umidade Máxima: {{ stats_estufa.umidade_max }}% em {{ stats_estufa.umidade_max_data }}</li>
+        <li>Umidade Mínima: {{ stats_estufa.umidade_min }}% em {{ stats_estufa.umidade_min_data }}</li>
+        <li>Temperatura Máxima: {{ stats_estufa.temperatura_max }}°C em {{ stats_estufa.temperatura_max_data }}</li>
+        <li>Temperatura Mínima: {{ stats_estufa.temperatura_min }}°C em {{ stats_estufa.temperatura_min_data }}</li>
+        <li>Média da Umidade: {{ stats_estufa.umidade_media|round(2) }}%</li>
+        <li>Média da Temperatura: {{ stats_estufa.temperatura_media|round(2) }}°C</li>
+    </ul>
+
+    <hr>
+
+    <!-- ====================== HARDWARE ====================== -->
+    <h2>Gráficos — Hardware do Computador</h2>
+
+    <h3>Uso de CPU e Memória</h3>
+    {{ grafico_uso|safe }}
+
+    <h3>Temperaturas da CPU/GPU</h3>
+    {{ grafico_temp|safe }}
+
+    <h3>Estatísticas do Hardware</h3>
+    <ul>
+        <li>CPU Máx: {{ stats_hw.cpu_max }}%</li>
+        <li>CPU Mín: {{ stats_hw.cpu_min }}%</li>
+        <li>CPU Média: {{ stats_hw.cpu_media|round(2) }}%</li>
+
+        <li>Memória Máx: {{ stats_hw.memoria_max }}%</li>
+        <li>Memória Mín: {{ stats_hw.memoria_min }}%</li>
+        <li>Memória Média: {{ stats_hw.memoria_media|round(2) }}%</li>
+
+        <li>Temperatura CPU Máx: {{ stats_hw.cpu_temp_max }}°C</li>
+        <li>Temperatura GPU Máx: {{ stats_hw.gpu_temp_max }}°C</li>
+    </ul>
+
+</body>
+</html>
